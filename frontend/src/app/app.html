@@ -1,0 +1,79 @@
+<div class="dashboard-wrapper">
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="icon">📦</span>
+      <h2>StockMaster <small>v1.0</small></h2>
+    </div>
+    
+    <div class="stats-container">
+      <div class="stat-card">
+        <label>Total Productos</label>
+        <p>{{ items.length }}</p>
+      </div>
+      <div class="stat-card">
+        <label>Unidades Totales</label>
+        <p>{{ totalStock }}</p>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Nuevo Registro</h3>
+      <div class="input-group">
+        <input [(ngModel)]="nuevoProducto.producto" placeholder="Nombre del producto">
+        <input [(ngModel)]="nuevoProducto.stock" placeholder="Stock" type="number">
+        <input [(ngModel)]="nuevoProducto.precio" placeholder="Precio ($)" type="number" >
+        <button (click)="guardar()" [disabled]="!nuevoProducto.producto">
+          Confirmar Entrada
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="top-bar">
+      <div class="search-box">
+        <input type="text" placeholder="Buscar en inventario..." (input)="filtrar($event)">
+      </div>
+    </header>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio Unitario</th>
+            <th>Stock</th>
+            <th>Valor Total</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of itemsFiltrados" class="row-animate">
+            <td>
+              <div class="prod-info">
+                <span class="avatar">{{ item.producto[0] }}</span>
+                <strong>{{ item.producto }}</strong>
+              </div>
+            </td>
+            <td>${{ item.precio || 0 }}</td>
+            <td>
+              <div class="stock-badge">
+                {{ item.stock }}
+              </div>
+            </td>
+            <td>${{ (item.precio || 0) * item.stock }}</td>
+            <td>
+              <span [class]="item.stock > 0 ? 'badge ok' : 'badge out'">
+                {{ item.stock > 0 ? 'DISPONIBLE' : 'AGOTADO' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-delete" (click)="eliminar(item.id)">✕</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>

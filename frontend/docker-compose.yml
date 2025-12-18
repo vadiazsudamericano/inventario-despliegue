@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  backend-app:
+    build: ./backend
+    restart: always
+
+  frontend-app:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend-app
